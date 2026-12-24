@@ -1,36 +1,41 @@
 "use strict";
-const q1 = {
-    id: 1,
-    question: "Which planet is known as the Red Planet?",
-    options: ["Earth", "Mars", "Jupiter", "Venus"],
-    correctAnswerIndex: 1,
-};
-const q2 = {
-    id: 2,
-    question: "What is the largest ocean on Earth?",
-    options: ["Atlantic Ocean", "Indian Ocean", "Pacific Ocean", "Arctic Ocean"],
-    correctAnswerIndex: 2,
-};
-const q3 = {
-    id: 3,
-    question: "Who invented the World Wide Web?",
-    options: ["Bill Gates", "Steve Jobs", "Alan Turing", "Tim Berners-Lee"],
-    correctAnswerIndex: 3,
-};
-const q4 = {
-    id: 4,
-    question: "What is the chemical symbol for gold?",
-    options: ["Au", "Ag", "Fe", "Cu"],
-    correctAnswerIndex: 0,
-};
-const q5 = {
-    id: 5,
-    question: "How many bits are in a byte?",
-    options: ["4", "8", "16", "32"],
-    correctAnswerIndex: 1,
-};
-let selectedValues = [0, 0, 0, 0, 0];
-const questions = [q1, q2, q3, q4, q5];
+const questions = [
+    {
+        id: 1,
+        question: "Which planet is known as the Red Planet?",
+        options: ["Earth", "Mars", "Jupiter", "Venus"],
+        correctAnswerIndex: 1,
+    },
+    {
+        id: 2,
+        question: "What is the largest ocean on Earth?",
+        options: [
+            "Atlantic Ocean",
+            "Indian Ocean",
+            "Pacific Ocean",
+            "Arctic Ocean",
+        ],
+        correctAnswerIndex: 2,
+    },
+    {
+        id: 3,
+        question: "Who invented the World Wide Web?",
+        options: ["Bill Gates", "Steve Jobs", "Alan Turing", "Tim Berners-Lee"],
+        correctAnswerIndex: 3,
+    },
+    {
+        id: 4,
+        question: "What is the chemical symbol for gold?",
+        options: ["Au", "Ag", "Fe", "Cu"],
+        correctAnswerIndex: 0,
+    },
+    {
+        id: 5,
+        question: "How many bits are in a byte?",
+        options: ["4", "8", "16", "32"],
+        correctAnswerIndex: 1,
+    },
+];
 const userChoices = [null, null, null, null, null];
 let progress = document.getElementById("status");
 let questionNumber = document.getElementById("question-number");
@@ -44,22 +49,18 @@ let prevButton = document.getElementById("prev");
 let errorHolder = document.getElementById("error");
 let resultsHolder = document.getElementById("results");
 let current = 0;
+let checkButton = document.getElementById("check");
+function setText(element, text) {
+    if (element) {
+        element.innerText = text;
+    }
+}
 function getAnswer() {
     const selected = document.querySelector('input[name="ans"]:checked');
     if (!selected) {
         return null;
     }
     return Number(selected.value);
-}
-function showError(val) {
-    if (errorHolder) {
-        errorHolder.innerText = val;
-    }
-}
-function showResults(val) {
-    if (resultsHolder) {
-        resultsHolder.innerText = val;
-    }
 }
 function updateQuestions() {
     if (progress) {
@@ -93,35 +94,32 @@ function updateQuestions() {
 }
 function onPrev() {
     if (current === 0) {
-        showError("This is the first question, cant go back");
+        setText(errorHolder, "This is the first question, cant go back");
         return;
     }
-    showError("");
-    showResults("");
+    setText(errorHolder, "");
+    setText(resultsHolder, "");
     const ans = getAnswer();
     if (ans == null) {
-        showError("Please select an answer");
+        setText(errorHolder, "Please select an answer");
         return;
     }
-    selectedValues[current] =
-        ans == questions[current].correctAnswerIndex ? 1 : 0;
     userChoices[current] = ans;
     current -= 1;
     updateQuestions();
 }
 function onNext() {
-    showError("");
-    showResults("");
+    setText(errorHolder, "");
+    setText(resultsHolder, "");
     const ans = getAnswer();
     if (ans == null) {
-        showError("Please select an answer");
+        setText(errorHolder, "Please select an answer");
         return;
     }
-    selectedValues[current] =
-        ans === questions[current].correctAnswerIndex ? 1 : 0;
     userChoices[current] = ans;
     if (current === 4) {
-        showResults(`You got ${selectedValues.reduce((a, b) => a + b, 0)} out of 5`);
+        setText(progress, "");
+        setText(resultsHolder, `You got ${userChoices.filter((v, i) => v === questions[i].correctAnswerIndex).length} out of 5`);
         return;
     }
     current += 1;
@@ -130,16 +128,19 @@ function onNext() {
 function onCheck() {
     const ans = getAnswer();
     if (ans == null) {
-        showError("Please select an answer");
+        setText(errorHolder, "Please select an answer");
         return;
     }
     if (ans === questions[current].correctAnswerIndex && resultsHolder) {
-        showError("");
-        resultsHolder.innerText = "Correct";
+        setText(errorHolder, "");
+        setText(resultsHolder, "Correct");
     }
     else if (errorHolder) {
-        showResults("");
-        errorHolder.innerText = "Try Again";
+        setText(resultsHolder, "");
+        setText(errorHolder, "Try Again");
     }
 }
+prevButton?.addEventListener("click", onPrev);
+nextButton?.addEventListener("click", onNext);
+checkButton?.addEventListener("click", onCheck);
 updateQuestions();

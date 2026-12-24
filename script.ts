@@ -58,6 +58,12 @@ let resultsHolder = document.getElementById("results");
 let current = 0;
 let checkButton = document.getElementById("check");
 
+function setText(element: HTMLElement | null, text: string): void {
+  if (element) {
+    element.innerText = text;
+  }
+}
+
 function getAnswer(): number | null {
   const selected = document.querySelector<HTMLInputElement>(
     'input[name="ans"]:checked',
@@ -68,18 +74,6 @@ function getAnswer(): number | null {
   }
 
   return Number(selected.value);
-}
-
-function showError(val: string): void {
-  if (errorHolder) {
-    errorHolder.innerText = val;
-  }
-}
-
-function showResults(val: string): void {
-  if (resultsHolder) {
-    resultsHolder.innerText = val;
-  }
 }
 
 function updateQuestions(): void {
@@ -120,14 +114,14 @@ function updateQuestions(): void {
 
 function onPrev(): void {
   if (current === 0) {
-    showError("This is the first question, cant go back");
+    setText(errorHolder, "This is the first question, cant go back");
     return;
   }
-  showError("");
-  showResults("");
+  setText(errorHolder, "");
+  setText(resultsHolder, "");
   const ans = getAnswer();
   if (ans == null) {
-    showError("Please select an answer");
+    setText(errorHolder, "Please select an answer");
     return;
   }
   userChoices[current] = ans;
@@ -136,18 +130,20 @@ function onPrev(): void {
 }
 
 function onNext(): void {
-  showError("");
-  showResults("");
+  setText(errorHolder, "");
+  setText(resultsHolder, "");
   const ans = getAnswer();
   if (ans == null) {
-    showError("Please select an answer");
+    setText(errorHolder, "Please select an answer");
     return;
   }
 
   userChoices[current] = ans;
 
   if (current === 4) {
-    showResults(
+    setText(progress, "");
+    setText(
+      resultsHolder,
       `You got ${userChoices.filter((v, i) => v === questions[i].correctAnswerIndex).length} out of 5`,
     );
     return;
@@ -160,15 +156,15 @@ function onNext(): void {
 function onCheck(): void {
   const ans = getAnswer();
   if (ans == null) {
-    showError("Please select an answer");
+    setText(errorHolder, "Please select an answer");
     return;
   }
   if (ans === questions[current].correctAnswerIndex && resultsHolder) {
-    showError("");
-    resultsHolder.innerText = "Correct";
+    setText(errorHolder, "");
+    setText(resultsHolder, "Correct");
   } else if (errorHolder) {
-    showResults("");
-    errorHolder.innerText = "Try Again";
+    setText(resultsHolder, "");
+    setText(errorHolder, "Try Again");
   }
 }
 
