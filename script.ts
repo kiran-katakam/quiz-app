@@ -5,42 +5,43 @@ type Question = {
   correctAnswerIndex: number;
 };
 
-const q1: Question = {
-  id: 1,
-  question: "Which planet is known as the Red Planet?",
-  options: ["Earth", "Mars", "Jupiter", "Venus"],
-  correctAnswerIndex: 1,
-};
-
-const q2: Question = {
-  id: 2,
-  question: "What is the largest ocean on Earth?",
-  options: ["Atlantic Ocean", "Indian Ocean", "Pacific Ocean", "Arctic Ocean"],
-  correctAnswerIndex: 2,
-};
-
-const q3: Question = {
-  id: 3,
-  question: "Who invented the World Wide Web?",
-  options: ["Bill Gates", "Steve Jobs", "Alan Turing", "Tim Berners-Lee"],
-  correctAnswerIndex: 3,
-};
-
-const q4: Question = {
-  id: 4,
-  question: "What is the chemical symbol for gold?",
-  options: ["Au", "Ag", "Fe", "Cu"],
-  correctAnswerIndex: 0,
-};
-
-const q5: Question = {
-  id: 5,
-  question: "How many bits are in a byte?",
-  options: ["4", "8", "16", "32"],
-  correctAnswerIndex: 1,
-};
-
-const questions: Question[] = [q1, q2, q3, q4, q5];
+const questions: Question[] = [
+  {
+    id: 1,
+    question: "Which planet is known as the Red Planet?",
+    options: ["Earth", "Mars", "Jupiter", "Venus"],
+    correctAnswerIndex: 1,
+  },
+  {
+    id: 2,
+    question: "What is the largest ocean on Earth?",
+    options: [
+      "Atlantic Ocean",
+      "Indian Ocean",
+      "Pacific Ocean",
+      "Arctic Ocean",
+    ],
+    correctAnswerIndex: 2,
+  },
+  {
+    id: 3,
+    question: "Who invented the World Wide Web?",
+    options: ["Bill Gates", "Steve Jobs", "Alan Turing", "Tim Berners-Lee"],
+    correctAnswerIndex: 3,
+  },
+  {
+    id: 4,
+    question: "What is the chemical symbol for gold?",
+    options: ["Au", "Ag", "Fe", "Cu"],
+    correctAnswerIndex: 0,
+  },
+  {
+    id: 5,
+    question: "How many bits are in a byte?",
+    options: ["4", "8", "16", "32"],
+    correctAnswerIndex: 1,
+  },
+];
 const userChoices: (number | null)[] = [null, null, null, null, null];
 
 let progress = document.getElementById("status");
@@ -55,7 +56,7 @@ let prevButton = document.getElementById("prev");
 let errorHolder = document.getElementById("error");
 let resultsHolder = document.getElementById("results");
 let current = 0;
-let checkButton = document.getElementById("check")
+let checkButton = document.getElementById("check");
 
 function getAnswer(): number | null {
   const selected = document.querySelector<HTMLInputElement>(
@@ -123,7 +124,7 @@ function onPrev(): void {
     return;
   }
   showError("");
-  showResults("")
+  showResults("");
   const ans = getAnswer();
   if (ans == null) {
     showError("Please select an answer");
@@ -136,7 +137,7 @@ function onPrev(): void {
 
 function onNext(): void {
   showError("");
-  showResults("")
+  showResults("");
   const ans = getAnswer();
   if (ans == null) {
     showError("Please select an answer");
@@ -146,7 +147,6 @@ function onNext(): void {
   userChoices[current] = ans;
 
   if (current === 4) {
-
     showResults(
       `You got ${userChoices.filter((v, i) => v === questions[i].correctAnswerIndex).length} out of 5`,
     );
@@ -164,16 +164,16 @@ function onCheck(): void {
     return;
   }
   if (ans === questions[current].correctAnswerIndex && resultsHolder) {
-    showError("")
-    resultsHolder.innerText = "Correct"
+    showError("");
+    resultsHolder.innerText = "Correct";
   } else if (errorHolder) {
-    showResults("")
-    errorHolder.innerText = "Try Again"
+    showResults("");
+    errorHolder.innerText = "Try Again";
   }
 }
 
-prevButton?.addEventListener("click", onPrev)
-nextButton?.addEventListener("click", onNext)
-checkButton?.addEventListener("click", onCheck)
+prevButton?.addEventListener("click", onPrev);
+nextButton?.addEventListener("click", onNext);
+checkButton?.addEventListener("click", onCheck);
 
 updateQuestions();
