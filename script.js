@@ -1,42 +1,8 @@
-"use strict";
-const questions = [
-    {
-        id: 1,
-        question: "Which planet is known as the Red Planet?",
-        options: ["Earth", "Mars", "Jupiter", "Venus"],
-        correctAnswerIndex: 1,
-    },
-    {
-        id: 2,
-        question: "What is the largest ocean on Earth?",
-        options: [
-            "Atlantic Ocean",
-            "Indian Ocean",
-            "Pacific Ocean",
-            "Arctic Ocean",
-        ],
-        correctAnswerIndex: 2,
-    },
-    {
-        id: 3,
-        question: "Who invented the World Wide Web?",
-        options: ["Bill Gates", "Steve Jobs", "Alan Turing", "Tim Berners-Lee"],
-        correctAnswerIndex: 3,
-    },
-    {
-        id: 4,
-        question: "What is the chemical symbol for gold?",
-        options: ["Au", "Ag", "Fe", "Cu"],
-        correctAnswerIndex: 0,
-    },
-    {
-        id: 5,
-        question: "How many bits are in a byte?",
-        options: ["4", "8", "16", "32"],
-        correctAnswerIndex: 1,
-    },
-];
+import { questions } from "./constants.type";
 const userChoices = [null, null, null, null, null];
+//============================
+// DOM Elements
+//============================
 let progress = document.getElementById("status");
 let questionNumber = document.getElementById("question-number");
 let question = document.getElementById("question");
@@ -50,6 +16,9 @@ let errorHolder = document.getElementById("error");
 let resultsHolder = document.getElementById("results");
 let current = 0;
 let checkButton = document.getElementById("check");
+//============================
+// Functions
+//============================
 function setText(element, text) {
     if (element) {
         element.innerText = text;
@@ -62,6 +31,9 @@ function getAnswer() {
     }
     return Number(selected.value);
 }
+//============================
+// Event Handlers
+//============================
 function updateQuestions() {
     if (progress) {
         progress.innerText = `${current + 1} of 5`;
@@ -94,7 +66,7 @@ function updateQuestions() {
 }
 function onPrev() {
     if (current === 0) {
-        setText(errorHolder, "This is the first question, cant go back");
+        setText(errorHolder, "This is the first question, can't go back");
         return;
     }
     setText(errorHolder, "");
@@ -137,9 +109,12 @@ function onCheck() {
     }
     else if (errorHolder) {
         setText(resultsHolder, "");
-        setText(errorHolder, "Try Again");
+        setText(errorHolder, "Try Again!!!");
     }
 }
+//============================
+// Event Listeners
+//============================
 prevButton?.addEventListener("click", onPrev);
 nextButton?.addEventListener("click", onNext);
 checkButton?.addEventListener("click", onCheck);

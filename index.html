@@ -1,18 +1,27 @@
 <!doctype html>
 <html>
+  <!--Header -->
   <head>
     <title>Quiz</title>
     <link rel="stylesheet" href="./style.css" />
   </head>
+
+  <!--body -->
   <body>
     <h1 id="main-heading">Quiz App</h1>
     <p id="status">placeholder</p>
+
+    <!-- Error and Results -->
     <p id="error"></p>
     <p id="results"></p>
+
+    <!-- Question Header -->
     <div id="question-header">
       <b id="question-number">1. </b>
       <b id="question">Lol?</b>
     </div>
+
+    <!-- Options -->
     <div id="options">
       <div class="ans-block">
         <input type="radio" name="ans" value="0" />
@@ -35,11 +44,15 @@
         <p class="option" id="option4">LOL</p>
       </div>
     </div>
+
+    <!-- Actions -->
     <div id="buttons">
       <button id="prev">Prev</button>
       <button id="check">Check</button>
       <button id="next">Next</button>
     </div>
+
+    <!-- Functionality -->
     <script src="script.js"></script>
   </body>
 </html>
