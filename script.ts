@@ -57,6 +57,7 @@ let prevButton = document.getElementById("prev");
 let errorHolder = document.getElementById("error");
 let resultsHolder = document.getElementById("results");
 let current = 0;
+let checkButton = document.getElementById("check")
 
 function getAnswer(): number | null {
   const selected = document.querySelector<HTMLInputElement>(
@@ -175,5 +176,9 @@ function onCheck(): void {
     errorHolder.innerText = "Try Again"
   }
 }
+
+prevButton?.addEventListener("click", onPrev)
+nextButton?.addEventListener("click", onNext)
+checkButton?.addEventListener("click", onCheck)
 
 updateQuestions();
