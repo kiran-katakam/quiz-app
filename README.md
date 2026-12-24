@@ -1,17 +1,18 @@
 # Quiz App
 
-A browser-based TypeScript quiz with five general-knowledge questions and four choices per question. The questions are stored in `script.ts`.
+A browser-based TypeScript quiz with five general-knowledge questions and four choices per question. The questions are stored in `constants.type.ts`.
 
 ## Setup
 
-You need Node.js, npm, and a browser. Open a terminal in the project folder and run:
+You need Node.js, npm, Python 3, and a browser. Open a terminal in the project folder and run:
 
 ```sh
 npm ci
 npx tsc script.ts --strict --target ES2020
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-The second command compiles `script.ts` to `script.js`. Open `index.html` in your browser to start the quiz. Re-run the compile command and refresh the page after editing `script.ts`.
+Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) in your browser to start the quiz. Keep the server running. After editing a TypeScript file, re-run the compile command in a second terminal and refresh the page.
 
 ## How to use
 

@@ -1,4 +1,4 @@
-import { questions } from "./constants.type";
+import { questions } from "./constants.type.js";
 const userChoices = [null, null, null, null, null];
 //============================
 // DOM Elements
