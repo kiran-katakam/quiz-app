@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Quiz</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <h1 id="main-heading">Quiz App</h1>
+    <p id="status">placeholder</p>
+    <p id="error"></p>
+    <p id="results"></p>
+    <div id="question-header">
+      <b id="question-number">1. </b>
+      <b id="question">Lol?</b>
+    </div>
+    <div id="options">
+      <div class="ans-block">
+        <input type="radio" name="ans" value="0" />
+        <p>A.</p>
+        <p class="option" id="option1">LOL</p>
+      </div>
+      <div class="ans-block">
+        <input type="radio" name="ans" value="1" />
+        <p>B.</p>
+        <p class="option" id="option2">LOL</p>
+      </div>
+      <div class="ans-block">
+        <input type="radio" name="ans" value="2" />
+        <p>C.</p>
+        <p class="option" id="option3">LOL</p>
+      </div>
+      <div class="ans-block">
+        <input type="radio" name="ans" value="3" />
+        <p>D.</p>
+        <p class="option" id="option4">LOL</p>
+      </div>
+    </div>
+    <div id="buttons">
+      <button id="prev" onclick="onPrev()">Prev</button>
+      <button id="next" onclick="onNext()">Next</button>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

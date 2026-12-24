@@ -1,0 +1,39 @@
+#main-heading {
+  text-align: center;
+}
+
+#status {
+  text-align: center;
+}
+
+#question-header {
+  display: flex;
+}
+
+#question {
+  padding-left: 8px;
+}
+
+.ans-block {
+  display: flex;
+  margin: 0px;
+  padding: 0px;
+}
+
+.option {
+  padding-left: 8px;
+}
+
+#buttons {
+  display: flex;
+  width: 300px;
+  justify-content: space-between;
+}
+
+#error {
+    color: red;
+}
+
+#results {
+    color: green;
+}
