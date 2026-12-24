@@ -40,8 +40,6 @@ const q5: Question = {
   correctAnswerIndex: 1,
 };
 
-let selectedValues = [0, 0, 0, 0, 0];
-
 const questions: Question[] = [q1, q2, q3, q4, q5];
 const userChoices: (number | null)[] = [null, null, null, null, null];
 
@@ -131,8 +129,6 @@ function onPrev(): void {
     showError("Please select an answer");
     return;
   }
-  selectedValues[current] =
-    ans == questions[current].correctAnswerIndex ? 1 : 0;
   userChoices[current] = ans;
   current -= 1;
   updateQuestions();
@@ -147,13 +143,12 @@ function onNext(): void {
     return;
   }
 
-  selectedValues[current] =
-    ans === questions[current].correctAnswerIndex ? 1 : 0;
   userChoices[current] = ans;
 
   if (current === 4) {
+
     showResults(
-      `You got ${selectedValues.reduce((a, b) => a + b, 0)} out of 5`,
+      `You got ${userChoices.filter((v, i) => v === questions[i].correctAnswerIndex).length} out of 5`,
     );
     return;
   }
