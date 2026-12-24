@@ -108,7 +108,7 @@ function updateQuestions(): void {
   }
 
   if (current == 4 && nextButton) {
-    nextButton.innerText = "Submit"
+    nextButton.innerText = "Submit";
   }
 
   const radioButtons =
@@ -124,12 +124,14 @@ function onPrev(): void {
     return;
   }
   showError("");
+  showResults("")
   const ans = getAnswer();
   if (ans == null) {
     showError("Please select an answer");
     return;
   }
-  selectedValues[current] = ans == questions[current].correctAnswerIndex ? 1 : 0;
+  selectedValues[current] =
+    ans == questions[current].correctAnswerIndex ? 1 : 0;
   userChoices[current] = ans;
   current -= 1;
   updateQuestions();
@@ -137,22 +139,41 @@ function onPrev(): void {
 
 function onNext(): void {
   showError("");
+  showResults("")
   const ans = getAnswer();
   if (ans == null) {
     showError("Please select an answer");
     return;
   }
 
-  selectedValues[current] = ans === questions[current].correctAnswerIndex ? 1 : 0;
+  selectedValues[current] =
+    ans === questions[current].correctAnswerIndex ? 1 : 0;
   userChoices[current] = ans;
 
   if (current === 4) {
-    showResults(`You got ${selectedValues.reduce((a, b) => a + b, 0)} out of 5`);
+    showResults(
+      `You got ${selectedValues.reduce((a, b) => a + b, 0)} out of 5`,
+    );
     return;
   }
 
   current += 1;
   updateQuestions();
+}
+
+function onCheck(): void {
+  const ans = getAnswer();
+  if (ans == null) {
+    showError("Please select an answer");
+    return;
+  }
+  if (ans === questions[current].correctAnswerIndex && resultsHolder) {
+    showError("")
+    resultsHolder.innerText = "Correct"
+  } else if (errorHolder) {
+    showResults("")
+    errorHolder.innerText = "Try Again"
+  }
 }
 
 updateQuestions();
