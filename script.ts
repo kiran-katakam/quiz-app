@@ -74,6 +74,9 @@ function updateQuestions(): void {
   if (current == 4 && nextButton) {
     nextButton.innerText = "Submit";
   }
+  if (current != 4 && nextButton) {
+    nextButton.innerText = "Next";
+  }
 
   const radioButtons =
     document.querySelectorAll<HTMLInputElement>('input[name="ans"]');
@@ -95,7 +98,7 @@ function onPrev(): void {
     setText(errorHolder, "Please select an answer");
     return;
   }
-
+  setText(nextButton, "Next");
   userChoices[current] = ans;
   current -= 1;
   updateQuestions();
@@ -140,7 +143,6 @@ function onCheck(): void {
     setText(errorHolder, "Try Again!!!");
   }
 }
-
 
 //============================
 // Event Listeners

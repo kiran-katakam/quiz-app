@@ -59,6 +59,9 @@ function updateQuestions() {
     if (current == 4 && nextButton) {
         nextButton.innerText = "Submit";
     }
+    if (current != 4 && nextButton) {
+        nextButton.innerText = "Next";
+    }
     const radioButtons = document.querySelectorAll('input[name="ans"]');
     radioButtons.forEach((radio) => {
         radio.checked = Number(radio.value) === userChoices[current];
@@ -76,6 +79,7 @@ function onPrev() {
         setText(errorHolder, "Please select an answer");
         return;
     }
+    setText(nextButton, "Next");
     userChoices[current] = ans;
     current -= 1;
     updateQuestions();
